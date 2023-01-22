@@ -1,0 +1,44 @@
+In this lab, I configured the routing, networking, accounts, and services for my network. This included configuration of the firewall box via the terminal and the web interface, the WKS box directly, the management box directly through the domain admin account (after it's configuration), and the AD box through it's terminal only interface. 
+
+----------------------
+
+The following information is the configuration information for the network. 
+
+ALL PASSWORDS ARE: SYS265Admin
+
+DOMAIN USER ACCOUNTS:
+jack-adm is LOCAL admin
+jack-adm-dom is DOMAIN admin
+jack-usr is DOMAIN USER
+
+-------------------------------------------------------
+
+WKS box:
+set ip to 10.0.5.100
+set gateway to 10.0.5.2
+subnet is 255.255.255.0
+dns is 10.0.5.2
+hostname wks01-jack
+
+after AD and Management are configured change DNS to 10.0.5.5
+
+login to pfsense at 10.0.5.2
+domain is jack.local
+hostname fw01-jack
+uncheck RFC1918 Private Networks in step 4
+
+-------------------------------------------------------
+
+AD box:
+Passwd SYS265Admin
+ip is 10.0.5.5
+netmask 255.255.255.0
+gateway and DNS are 10.0.5.2
+name ad01-jack
+
+
+mgmt box:
+ip 10.0.5.10
+subnet 255.255.255.0
+Gateway 10.0.5.2
+DNS 10.0.5.5
